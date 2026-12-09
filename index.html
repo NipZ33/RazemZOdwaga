@@ -80,3 +80,66 @@ button:focus-visible {
   font-size: 14px;
   color: #665477;
   line-height: 1.5
+;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<div class="heart">💜</div>
+
+<h1>Support Razem z Odwagą</h1>
+
+<p>Thank you for supporting our Christmas Charity Market!</p>
+<p>Your generosity helps make a difference.</p>
+
+<h2>Make a Donation</h2>
+
+<div class="details">
+
+<div class="label">BANK</div>
+<div class="value">ERSTE</div>
+
+<div class="label">ACCOUNT NUMBER</div>
+<div class="value">02 1090 1056 0000 0001 1347 5847</div>
+
+<button onclick="copyText('02109010560000000113475847')">
+Copy Account Number
+</button>
+
+<div class="label">TRANSFER TITLE</div>
+<div class="value">DAROWIZNA / DONATION</div>
+
+<button onclick="copyText('DAROWIZNA/ DONATION')">
+Copy Transfer Title
+</button>
+
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+
+<p class="footer">
+Every contribution matters! 💜
+<br><br>
+Thank you for making a difference.
+</p>
+
+</div>
+
+<script>
+async function copyText(text) {
+  const status = document.getElementById('status');
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = 'Copied successfully!';
+  } catch (error) {
+    status.textContent =
+      'Copying was blocked. Please select and copy the details above.';
+  }
+}
+</script>
+
+</body>
+</html>
